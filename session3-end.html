@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Matching Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f8ff;
+            margin: 20px;
+            padding: 0;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        p {
+            color: #555;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .game-info {
+            margin: 20px 0;
+            font-size: 18px;
+            color: #333;
+        }
+
+        .game-info div {
+            margin: 5px 0;
+        }
+
+        #moves,
+        #pairs {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            max-width: 400px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .card {
+            width: 80px;
+            height: 80px;
+            background-color: #3498db;
+            border: 2px solid #2980b9;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            background-color: #2980b9;
+            transform: scale(1.05);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .card.flipped {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .card.matched {
+            background-color: #27ae60;
+            cursor: default;
+        }
+
+        .card.matched:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        #winMessage {
+            color: #27ae60;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #d5f4e6;
+            border-radius: 10px;
+            border: 2px solid #27ae60;
+        }
+
+        button {
+            background-color: #9b59b6;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #8e44ad;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🎮 Number Matching Game</h1>
+    <p>Click cards to find matching pairs of numbers!</p>
+
+    <div class="game-info">
+        <div>Moves: <span id="moves">0</span></div>
+        <div>Pairs Found: <span id="pairs">0</span> / 8</div>
+    </div>
+
+    <div class="game-board" id="gameBoard">
+        <!-- Cards will be created by JavaScript -->
+    </div>
+    <div></div>
+    <div id="winMessage" style="display: none;">
+        🎉 Congratulations! You won! 🎉
+    </div>
+
+    <button onclick="startGame()">New Game</button>
+
+    <script>
+        // Game variables - these store the game state
+        let cards = [];           // Array to store all card elements
+        let moves = 0;           // Count how many moves player made
+        let pairs = 0;           // Count how many pairs found
+
+        let canFlip = true;      // Control if player can flip cards
+        let flippedCards = [];    // Array to store currently flipped cards
+        // Numbers for the game (each number appears twice for matching)
+        const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 1, 2, 3, 4, 5, 6, 7, 8];
+
+        // Shuffle function - mixes up the array randomly
+        function shuffle(array) {
+            // Make a copy of the array so we don't change the original
+            let shuffled = [...array];
+
+            console.log('Original array:', shuffled);
+
+            // Fisher-Yates shuffle algorithm
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                // Pick a random index from 0 to i
+                const randomIndex = Math.floor(Math.random() * (i + 1));
+
+                console.log(`Swapping index ${i} (${shuffled[i]}) with index ${randomIndex} (${shuffled[randomIndex]})`);
+
+                // Swap elements at i and randomIndex
+                let temp = shuffled[i];
+                shuffled[i] = shuffled[randomIndex];
+                shuffled[randomIndex] = temp;
+
+                console.log('Array after swap:', shuffled);
+            }
+
+            console.log('Final shuffled array:', shuffled);
+            return shuffled;
+        }
+
+        // Create and display the game board
+        function createBoard() {
+            // Get the game board element
+            const gameBoard = document.getElementById('gameBoard');
+
+            // Clear any existing cards
+            gameBoard.innerHTML = '';
+            cards = []; // Reset the cards array
+
+            // Shuffle the numbers
+            const shuffledNumbers = shuffle(numbers);
+
+            // Create 16 cards (4x4 grid)
+            for (let i = 0; i < 16; i++) {
+                // Create a new div element for the card
+                const card = document.createElement('div');
+
+                // Add the 'card' class for styling
+                card.className = 'card';
+
+                // Show '?' on the card initially (hidden state)
+                card.innerHTML = '?';
+                // Store the card's number as a data attribute
+                card.setAttribute('data-number', shuffledNumbers[i]);
+                card.setAttribute('data-index', i);
+
+                // Add click event (we'll implement flipCard in next session)
+                card.onclick = () => {
+                    //alert(`Card ${i + 1} clicked! Number is: ${shuffledNumbers[i]}`);
+                    if (canFlip) {
+                        card.innerHTML = card.getAttribute('data-number');
+                        card.classList.add('flipped');
+
+                        flippedCards.push(card);
+
+                        if (flippedCards.length === 2) {
+                            moves++;
+                            document.getElementById('moves').textContent = moves;
+
+                            flippedCards = [];
+                            canFlip = false;
+                        }
+                    }
+                };
+
+                // Add the card to the game board
+                gameBoard.appendChild(card);
+
+                // Add the card to our cards array
+                cards.push(card);
+            }
+
+            console.log('Board created with', cards.length, 'cards');
+        }
+
+        // Start a new game
+        function startGame() {
+            // Reset game variables
+            moves = 0;
+            pairs = 0;
+
+            // Update the display
+            document.getElementById('moves').textContent = '0';
+            document.getElementById('pairs').textContent = '0';
+            document.getElementById('winMessage').style.display = 'none';
+
+            // Create the game board
+            createBoard();
+
+            console.log('New game started!');
+        }
+
+        // Start the game when page loads
+        startGame();
+    </script>
+</body>
+
+</html>

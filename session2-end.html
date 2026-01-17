@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Matching Game</title>
+    <style>
+        /* Basic body styling */
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f8ff;
+            margin: 20px;
+            padding: 0;
+        }
+
+        /* Header styling */
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        p {
+            color: #555;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        /* Game info section */
+        .game-info {
+            margin: 20px 0;
+            font-size: 18px;
+            color: #333;
+        }
+
+        .game-info div {
+            margin: 5px 0;
+        }
+
+        #moves, #pairs {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        /* Game board with CSS Grid */
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            max-width: 400px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Card styling with flexbox */
+        .card {
+            width: 80px;
+            height: 80px;
+            background-color: #3498db;
+            border: 2px solid #2980b9;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        /* Hover effects */
+        .card:hover {
+            background-color: #2980b9;
+            transform: scale(1.05);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        /* Different card states */
+        .card.flipped {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .card.matched {
+            background-color: #27ae60;
+            cursor: default;
+        }
+
+        .card.matched:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Win message styling */
+        #winMessage {
+            color: #27ae60;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #d5f4e6;
+            border-radius: 10px;
+            border: 2px solid #27ae60;
+        }
+
+        /* Button styling */
+        button {
+            background-color: #9b59b6;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #8e44ad;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎮 Number Matching Game</h1>
+    <p>Click cards to find matching pairs of numbers!</p>
+    
+    <div class="game-info">
+        <div>Moves: <span id="moves">0</span></div>
+        <div>Pairs Found: <span id="pairs">0</span> / 8</div>
+    </div>
+
+    <div class="game-board" id="gameBoard">
+        <!-- Placeholder cards to see the styling -->
+        <div class="card">?</div>
+        <div class="card">?</div>
+        <div class="card">?</div>
+        <div class="card">?</div>
+        <div class="card">?</div>
+        <div class="card">?</div>
+        <div class="card">?</div>
+        <div class="card">?</div>
+        <div class="card">?</div>
+        <div class="card">?</div>
+        <div class="card">?</div>
+        <div class="card">?</div>
+        <div class="card">?</div>
+        <div class="card">?</div>
+        <div class="card">?</div>
+        <div class="card">?</div>
+    </div>
+
+    <div id="winMessage" style="display: none;">
+        🎉 Congratulations! You won! 🎉
+    </div>
+
+    <button onclick="startGame()">New Game</button>
+
+    <script>
+        // JavaScript will be added in Session 3
+        function startGame() {
+            alert("Game functionality coming in Session 3!");
+        }
+    </script>
+</body>
+</html>

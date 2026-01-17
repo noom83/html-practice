@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array Swap Example</title>
+</head>
+<body>
+    <h1>Array Swap Example</h1>
+    <p>Open the console to see the swap process in action.</p>
+
+    <script>
+        // Original array
+        let array = [1, 2, 3, 4, 5];
+        console.log('Original array:', array);
+
+        // Swap function
+        function swap(numbers, index1, index2) {
+            let temp = numbers[index1];
+            numbers[index1] = numbers[index2];
+            numbers[index2] = temp;
+        }
+        function random(a) {
+            return Math.round(Math.random() * a) % a;
+        }
+        function shuffle(numbers) {
+            for (let i = 0; i < numbers.length; i++) {
+                console.log('iteration ', i, 'numbers[i] ', numbers[i]);
+                const r = random(numbers.length);
+                swap(numbers, i, r);
+                console.log('  swap with index ', r, '=> ', numbers);
+            }
+        }
+
+        shuffle(array);
+    </script>
+</body>
+</html>

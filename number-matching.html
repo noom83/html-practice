@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Matching Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f8ff;
+            margin: 20px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            max-width: 400px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        .card {
+            width: 80px;
+            height: 80px;
+            background-color: #3498db;
+            border: 2px solid #2980b9;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            background-color: #2980b9;
+            transform: scale(1.05);
+        }
+
+        .card.flipped {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .card.matched {
+            background-color: #27ae60;
+            cursor: default;
+        }
+
+        .card.matched:hover {
+            transform: none;
+        }
+
+        .game-info {
+            margin: 20px 0;
+            font-size: 18px;
+        }
+
+        .score {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .reset-btn {
+            background-color: #9b59b6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .reset-btn:hover {
+            background-color: #8e44ad;
+        }
+
+        .win-message {
+            color: #27ae60;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎮 Number Matching Game</h1>
+    <p>Click cards to find matching pairs of numbers!</p>
+    
+    <div class="game-info">
+        <div>Moves: <span class="score" id="moves">0</span></div>
+        <div>Pairs Found: <span class="score" id="pairs">0</span> / 8</div>
+    </div>
+
+    <div class="game-board" id="gameBoard">
+        <!-- Cards will be created by JavaScript -->
+    </div>
+
+    <div id="winMessage" class="win-message" style="display: none;">
+        🎉 Congratulations! You won! 🎉
+    </div>
+
+    <button class="reset-btn" onclick="startGame()">New Game</button>
+
+    <script>
+        // Game variables
+        let cards = [];
+        let flippedCards = [];
+        let moves = 0;
+        let pairs = 0;
+        let canFlip = true;
+
+        // Numbers for the game (each number appears twice)
+        const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 1, 2, 3, 4, 5, 6, 7, 8];
+
+        // Shuffle function to mix up the cards
+        function shuffle(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Create and display the game board
+        function createBoard() {
+            const gameBoard = document.getElementById('gameBoard');
+            gameBoard.innerHTML = '';
+            
+            const shuffledNumbers = shuffle([...numbers]);
+            
+            for (let i = 0; i < 16; i++) {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = '?';
+                card.setAttribute('data-number', shuffledNumbers[i]);
+                card.setAttribute('data-index', i);
+                card.onclick = () => flipCard(card);
+                gameBoard.appendChild(card);
+                cards.push(card);
+            }
+        }
+
+        // Flip a card when clicked
+        function flipCard(card) {
+            if (!canFlip || card.classList.contains('flipped') || card.classList.contains('matched')) {
+                return;
+            }
+
+            card.classList.add('flipped');
+            card.innerHTML = card.getAttribute('data-number');
+            flippedCards.push(card);
+
+            if (flippedCards.length === 2) {
+                moves++;
+                document.getElementById('moves').textContent = moves;
+                canFlip = false;
+                
+                setTimeout(checkMatch, 1000);
+            }
+        }
+
+        // Check if two flipped cards match
+        function checkMatch() {
+            const card1 = flippedCards[0];
+            const card2 = flippedCards[1];
+
+            if (card1.getAttribute('data-number') === card2.getAttribute('data-number')) {
+                // Cards match!
+                card1.classList.add('matched');
+                card2.classList.add('matched');
+                pairs++;
+                document.getElementById('pairs').textContent = pairs;
+
+                if (pairs === 8) {
+                    document.getElementById('winMessage').style.display = 'block';
+                }
+            } else {
+                // Cards don't match - flip them back
+                card1.classList.remove('flipped');
+                card2.classList.remove('flipped');
+                card1.innerHTML = '?';
+                card2.innerHTML = '?';
+            }
+
+            flippedCards = [];
+            canFlip = true;
+        }
+
+        // Start a new game
+        function startGame() {
+            cards = [];
+            flippedCards = [];
+            moves = 0;
+            pairs = 0;
+            canFlip = true;
+            
+            document.getElementById('moves').textContent = '0';
+            document.getElementById('pairs').textContent = '0';
+            document.getElementById('winMessage').style.display = 'none';
+            
+            createBoard();
+        }
+
+        // Start the game when page loads
+        startGame();
+    </script>
+</body>
+</html>

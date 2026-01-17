@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Matching Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f8ff;
+            margin: 20px;
+            padding: 0;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        p {
+            color: #555;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .game-info {
+            margin: 20px 0;
+            font-size: 18px;
+            color: #333;
+        }
+
+        .game-info div {
+            margin: 5px 0;
+        }
+
+        #moves, #pairs {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            max-width: 400px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .card {
+            width: 80px;
+            height: 80px;
+            background-color: #3498db;
+            border: 2px solid #2980b9;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            background-color: #2980b9;
+            transform: scale(1.05);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .card.flipped {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .card.matched {
+            background-color: #27ae60;
+            cursor: default;
+        }
+
+        .card.matched:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        #winMessage {
+            color: #27ae60;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #d5f4e6;
+            border-radius: 10px;
+            border: 2px solid #27ae60;
+        }
+
+        button {
+            background-color: #9b59b6;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #8e44ad;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎮 Number Matching Game</h1>
+    <p>Click cards to find matching pairs of numbers!</p>
+    
+    <div class="game-info">
+        <div>Moves: <span id="moves">0</span></div>
+        <div>Pairs Found: <span id="pairs">0</span> / 8</div>
+    </div>
+
+    <div class="game-board" id="gameBoard">
+        <!-- Cards will be created by JavaScript -->
+    </div>
+
+    <div id="winMessage" style="display: none;">
+        🎉 Congratulations! You won! 🎉
+    </div>
+
+    <button onclick="startGame()">New Game</button>
+
+    <script>
+        // Game variables
+        let cards = [];           // Array to store all card elements
+        let flippedCards = [];    // Array to store currently flipped cards
+        let moves = 0;           // Count how many moves player made
+        let pairs = 0;           // Count how many pairs found
+        let canFlip = true;      // Controls if player can flip cards
+
+        // Numbers for the game (each number appears twice)
+        const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 1, 2, 3, 4, 5, 6, 7, 8];
+
+        // Shuffle function to mix up the cards
+        function shuffle(array) {
+            let shuffled = [...array];
+            
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const randomIndex = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[randomIndex]] = [shuffled[randomIndex], shuffled[i]];
+            }
+            
+            return shuffled;
+        }
+
+        // Create and display the game board
+        function createBoard() {
+            const gameBoard = document.getElementById('gameBoard');
+            gameBoard.innerHTML = '';
+            cards = [];
+            
+            const shuffledNumbers = shuffle(numbers);
+            
+            for (let i = 0; i < 16; i++) {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = '?';
+                card.setAttribute('data-number', shuffledNumbers[i]);
+                card.setAttribute('data-index', i);
+                
+                // Set up click event to flip the card
+                card.onclick = () => flipCard(card);
+                
+                gameBoard.appendChild(card);
+                cards.push(card);
+            }
+        }
+
+        // Flip a card when clicked
+        function flipCard(card) {
+            // Check if we can flip cards and if this card isn't already flipped or matched
+            if (!canFlip || card.classList.contains('flipped') || card.classList.contains('matched')) {
+                return; // Exit the function if we can't flip
+            }
+
+            // Flip the card: add 'flipped' class and show the number
+            card.classList.add('flipped');
+            card.innerHTML = card.getAttribute('data-number');
+            
+            // Add this card to the flippedCards array
+            flippedCards.push(card);
+
+            // Check if we have flipped 2 cards
+            if (flippedCards.length === 2) {
+                // Increase move count
+                moves++;
+                document.getElementById('moves').textContent = moves;
+                
+                // Prevent more flipping while we check for match
+                canFlip = false;
+                console.log(flippedCards[0] == flippedCards[1]);
+                // Check for match after a short delay (we'll add this in next session)
+                setTimeout(() => {
+                    const card1 = flippedCards[0];
+                    const card2 = flippedCards[1];
+
+                    // Get the numbers on both cards
+                    const number1 = card1.getAttribute('data-number');
+                    const number2 = card2.getAttribute('data-number');
+
+                    if (number1 === number2) {
+                        // Cards match!
+                        console.log('Match found!');
+                        
+                        // Mark cards as matched
+                        card1.classList.add('matched');
+                        card2.classList.add('matched');
+                        
+                        // Increase pairs count
+                        pairs++;
+                        document.getElementById('pairs').textContent = pairs;
+
+                        // Check if all pairs are found (8 pairs total)
+                        if (pairs === 8) {
+                            // Player won! (We'll add win message in next session)
+                            console.log('You won!');
+                        }
+                    } else {
+                        // Cards don't match - flip them back
+                        console.log('No match - flipping back');
+                        
+                        card1.classList.remove('flipped');
+                        card2.classList.remove('flipped');
+                        card1.innerHTML = '?';
+                        card2.innerHTML = '?';
+                    }
+
+                    // Clear the flipped cards array
+                    flippedCards = [];
+                    
+                    // Allow flipping again
+                    canFlip = true;
+                }, 1000);
+            }
+        }
+
+        // Check if two flipped cards match
+        function checkMatch() {
+            const card1 = flippedCards[0];
+            const card2 = flippedCards[1];
+
+            // Get the numbers on both cards
+            const number1 = card1.getAttribute('data-number');
+            const number2 = card2.getAttribute('data-number');
+
+            if (number1 === number2) {
+                // Cards match!
+                console.log('Match found!');
+                
+                // Mark cards as matched
+                card1.classList.add('matched');
+                card2.classList.add('matched');
+                
+                // Increase pairs count
+                pairs++;
+                document.getElementById('pairs').textContent = pairs;
+
+                // Check if all pairs are found (8 pairs total)
+                if (pairs === 8) {
+                    // Player won! (We'll add win message in next session)
+                    console.log('You won!');
+                }
+            } else {
+                // Cards don't match - flip them back
+                console.log('No match - flipping back');
+                
+                card1.classList.remove('flipped');
+                card2.classList.remove('flipped');
+                card1.innerHTML = '?';
+                card2.innerHTML = '?';
+            }
+
+            // Clear the flipped cards array
+            flippedCards = [];
+            
+            // Allow flipping again
+            canFlip = true;
+        }
+
+        // Start a new game
+        function startGame() {
+            // Reset all game variables
+            cards = [];
+            flippedCards = [];
+            moves = 0;
+            pairs = 0;
+            canFlip = true;
+            
+            // Update the display
+            document.getElementById('moves').textContent = '0';
+            document.getElementById('pairs').textContent = '0';
+            document.getElementById('winMessage').style.display = 'none';
+            
+            // Create the game board
+            createBoard();
+            
+            console.log('New game started!');
+        }
+
+        // Start the game when page loads
+        startGame();
+    </script>
+</body>
+</html>

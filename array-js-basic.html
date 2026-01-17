@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript Array Basics</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2em; }
+        h1 { color: #333; }
+        pre { background: #f4f4f4; padding: 1em; }
+    </style>
+</head>
+<body>
+    <h1>JavaScript Array Basics</h1>
+    <p>This page demonstrates basic JavaScript array operations.</p>
+    <button onclick="showArray()">Show Array</button>
+    <button onclick="addItem()">Add Item</button>
+    <button onclick="removeItem()">Remove Last Item</button>
+    <pre id="output"></pre>
+
+    <script>
+        // Basic array
+        let fruits = ['Apple', 'Banana', 'Cherry'];
+        console.log(fruits);
+        
+        console.log(Math.random());
+
+        let a = "He is called \"Johnny\"";
+        console.log(a);
+
+        function showArray() {
+            document.getElementById('output').textContent =
+                'Array: ' + JSON.stringify(fruits, null, 2);
+        }
+
+        function addItem() {
+            fruits.push('Orange');
+            showArray();
+        }
+
+        function removeItem() {
+            fruits.pop();
+            showArray();
+        }
+
+        // Show initial array
+        showArray();
+    </script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arithmetic Match (Sum = 10)</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #222;
+    color: white;
+  }
+  h1 { margin: 20px; }
+  #board {
+    display: grid;
+    gap: 15px;
+    justify-content: center;
+    margin: auto;
+    width: max-content;
+  }
+  .card {
+    width: 80px;
+    height: 80px;
+    border-radius: 10px;
+    background: #444;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  .card.revealed { background: #00bcd4; }
+  .card.matched { background: #4caf50; cursor: default; }
+  #reset { margin: 20px; padding: 8px 16px; cursor: pointer; }
+</style>
+</head>
+<body>
+<h1>Arithmetic Match (Sum = 10)</h1>
+
+<label for="pairCount">Number of pairs:</label>
+<select id="pairCount">
+  <option value="4">4 pairs</option>
+  <option value="6">6 pairs</option>
+  <option value="8" selected>8 pairs</option>
+  <option value="10">10 pairs</option>
+</select>
+
+<div id="board"></div>
+<button id="reset">Restart</button>
+<p id="msg"></p>
+
+<script>
+const board = document.getElementById('board');
+const msg = document.getElementById('msg');
+const resetBtn = document.getElementById('reset');
+const pairCountSelect = document.getElementById('pairCount');
+
+let cards = [];
+let revealed = [];
+let matchedCount = 0;
+let totalPairs = parseInt(pairCountSelect.value);
+
+pairCountSelect.addEventListener('change', () => {
+  totalPairs = parseInt(pairCountSelect.value);
+  init();
+});
+
+resetBtn.addEventListener('click', init);
+
+function init() {
+  board.innerHTML = '';
+  msg.textContent = 'Find pairs that sum to 10';
+  matchedCount = 0;
+  revealed = [];
+
+  const numbers = generatePairs(totalPairs);
+  const totalCards = numbers.length;
+  const cols = Math.ceil(Math.sqrt(totalCards));
+  board.style.gridTemplateColumns = `repeat(${cols}, 80px)`;
+
+  numbers.forEach(num => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.textContent = '?';
+    card.dataset.value = num;
+    card.addEventListener('click', () => reveal(card));
+    board.appendChild(card);
+  });
+}
+
+function generatePairs(pairCount) {
+  const pairs = [];
+  const possible = [];
+  for (let i = 1; i < 10; i++) {
+    possible.push([i, 10 - i]);
+  }
+
+  // Shuffle and take the requested number of unique pairs
+  shuffle(possible);
+  const selected = possible.slice(0, pairCount);
+
+  selected.forEach(([a, b]) => pairs.push(a, b));
+  return shuffle(pairs);
+}
+
+function shuffle(arr) {
+  return arr.sort(() => Math.random() - 0.5);
+}
+
+function reveal(card) {
+  if (card.classList.contains('matched') || card.classList.contains('revealed')) return;
+  if (revealed.length === 2) return;
+
+  card.classList.add('revealed');
+  card.textContent = card.dataset.value;
+  revealed.push(card);
+
+  if (revealed.length === 2) {
+    const [c1, c2] = revealed;
+    const sum = +c1.dataset.value + +c2.dataset.value;
+
+    if (sum === 10) {
+      c1.classList.replace('revealed', 'matched');
+      c2.classList.replace('revealed', 'matched');
+      matchedCount++;
+      msg.textContent = '✅ Pair found!';
+      revealed = [];
+
+      if (matchedCount === totalPairs) {
+        msg.textContent = '🎉 You matched all pairs!';
+      }
+    } else {
+      msg.textContent = '❌ Not a match';
+      setTimeout(() => {
+        revealed.forEach(c => {
+          c.classList.remove('revealed');
+          c.textContent = '?';
+        });
+        revealed = [];
+      }, 800);
+    }
+  }
+}
+
+init();
+</script>
+</body>
+</html>
