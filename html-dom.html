@@ -1,0 +1,19 @@
+<html>
+	<body>
+		<div id="intro">
+			<p id="p1" name="pp">Test1</p>
+		</div>
+		<div class="intro">
+			<p id="p2" name="pp">Test2</p>
+		</div>
+        <div class="intro">
+			<p id="p3" name="pp">Test3</p>
+		</div>
+	</body>
+    <script>
+        const tp = document.getElementsByName("pp");
+        for (let i = 0; i < tp.length; i++) {
+            console.log(tp[i].innerText , tp[i].checked);
+        }
+    </script>
+</html>

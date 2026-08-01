@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 2: Event Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f0fb;
+            margin: 40px auto;
+            max-width: 660px;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 32px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #4a235a;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 28px;
+            font-size: 14px;
+        }
+
+        /* TODO 8 – Give each .form-group a bottom margin of 22px */
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            color: #4a235a;
+            margin-bottom: 6px;
+        }
+
+        /* TODO 9 – Style text / email / tel / url / date / time inputs and textarea:
+              width: 100%, padding: 10px 12px, border: 1px solid #ccc,
+              border-radius: 6px, box-sizing: border-box, font-size: 14px        */
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="url"],
+        input[type="date"],
+        input[type="time"],
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+            color: #2c3e50;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        /* Range slider label helper */
+        .range-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        input[type="range"] {
+            flex: 1;
+            accent-color: #8e44ad;
+        }
+
+        #experienceValue {
+            min-width: 28px;
+            font-weight: bold;
+            color: #8e44ad;
+        }
+
+        /* Color picker helper */
+        input[type="color"] {
+            width: 48px;
+            height: 36px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        /* File input */
+        input[type="file"] {
+            font-size: 14px;
+        }
+
+        /* Radio / checkbox rows */
+        .option-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .option-row label {
+            margin: 0;
+            font-weight: normal;
+            color: #333;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 13px;
+            background-color: #8e44ad;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: #7d3c98;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 16px;
+            background-color: #f5eef8;
+            border: 1px solid #8e44ad;
+            border-radius: 6px;
+            display: none;
+            color: #4a235a;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🎤 Event Registration Form</h1>
+        <p class="subtitle">Exercise 2: Practice more input types — tel, url, date, time, range, color, file, radio, textarea</p>
+
+        <!--
+        ╔══════════════════════════════════════════════════════════════╗
+        ║  INSTRUCTIONS                                                ║
+        ║                                                              ║
+        ║  Complete TODOs 1 – 7 in the HTML below.                    ║
+        ║  Then complete TODOs 8 – 9 in the <style> block above.      ║
+        ║  Finally complete TODO 10 in the <script> block below.      ║
+        ╚══════════════════════════════════════════════════════════════╝
+        -->
+
+        <form id="regForm">
+
+            <!-- TODO 1 – Full name
+                 <input> type="text"
+                   id="fullName"  name="fullName"
+                   placeholder="e.g. Jane Doe"  required
+            -->
+            <div class="form-group">
+                <label for="fullName">Full Name:</label>
+                <input type="text" id="fullName" name="fullName" placeholder="e.g. Jane Doe" required>
+            </div>
+
+            <!-- TODO 2 – Phone number
+                 <input> type="tel"
+                   id="phone"  name="phone"
+                   placeholder="e.g. 081-234-5678"
+                   pattern="[0-9\-]+"  required
+                 Hint: type="tel" shows a numeric keyboard on mobile
+            -->
+            <div class="form-group">
+                <label for="phone">Phone Number:</label>
+                <input type="tel" id="phone" name="phone" placeholder="e.g. 081-234-5678" pattern="[0-9\-]+" required>
+            </div>
+
+            <!-- TODO 3 – Personal website
+                 <input> type="url"
+                   id="website"  name="website"
+                   placeholder="https://yoursite.com"
+                 Hint: type="url" validates that the value starts with http:// or https://
+            -->
+            <div class="form-group">
+                <label for="website">Personal Website (optional):</label>
+                <input type="url" id="website" name="website" placeholder="https://yoursite.com">
+            </div>
+
+            <!-- TODO 4 – Event date AND event time (two inputs, same form-group)
+                 First:  <input> type="date"  id="eventDate"  name="eventDate"  required
+                 Second: <input> type="time"  id="eventTime"  name="eventTime"  required
+                 Hint: wrap them in two <div> elements with style="display:inline-block; width:48%"
+                       and a small gap between them
+            -->
+            <div class="form-group">
+                <label>Preferred Date &amp; Time:</label>
+                <div style="display:flex; gap:12px;">
+                    <input type="date" id="eventDate" name="eventDate" style="flex:1;" required>
+                    <input type="time" id="eventTime" name="eventTime" style="flex:1;" required>
+                </div>
+            </div>
+
+            <!-- TODO 5 – T-Shirt size using radio buttons
+                 Create THREE radio buttons all with name="tshirt":
+                   value="S"  label "Small"
+                   value="M"  label "Medium"  (checked by default)
+                   value="L"  label "Large"
+                 Wrap each in a <div class="option-row">
+            -->
+            <div class="form-group">
+                <label>T-Shirt Size:</label>
+                <div class="option-row">
+                    <input type="radio" id="sizeS" name="tshirt" value="S">
+                    <label for="sizeS">Small</label>
+                </div>
+                <div class="option-row">
+                    <input type="radio" id="sizeM" name="tshirt" value="M" checked>
+                    <label for="sizeM">Medium</label>
+                </div>
+                <div class="option-row">
+                    <input type="radio" id="sizeL" name="tshirt" value="L">
+                    <label for="sizeL">Large</label>
+                </div>
+            </div>
+
+            <!-- TODO 6 – Years of experience  (range slider)
+                 <input> type="range"
+                   id="experience"  name="experience"
+                   min="0"  max="10"  value="0"  step="1"
+                 Wrap it and a <span id="experienceValue">0</span> inside
+                 a <div class="range-row"> so the number shows beside the slider
+                 Hint: add an oninput event on the input →
+                       document.getElementById('experienceValue').textContent = this.value
+            -->
+            <div class="form-group">
+                <label for="experience">Years of Experience:</label>
+                <div class="range-row">
+                    <input type="range" id="experience" name="experience" min="0" max="10" value="0" step="1"
+                           oninput="document.getElementById('experienceValue').textContent = this.value">
+                    <span id="experienceValue">0</span>
+                </div>
+            </div>
+
+            <!-- TODO 7 – Favourite colour  (color picker)
+                 <input> type="color"
+                   id="favColor"  name="favColor"  value="#8e44ad"
+                 Hint: type="color" opens the OS colour picker
+            -->
+            <div class="form-group">
+                <label for="favColor">Favourite Colour:</label>
+                <input type="color" id="favColor" name="favColor" value="#8e44ad">
+            </div>
+
+            <!-- Profile photo – already done; study it as an example -->
+            <div class="form-group">
+                <label for="photo">Profile Photo (optional):</label>
+                <input type="file" id="photo" name="photo" accept="image/*">
+            </div>
+
+            <!-- Bio – already done; study it as an example -->
+            <div class="form-group">
+                <label for="bio">Short Bio:</label>
+                <textarea id="bio" name="bio" placeholder="Tell us a little about yourself..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">Register</button>
+        </form>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        /*
+         * TODO 10 – Handle form submission
+         *
+         * Steps:
+         *  1.  e.preventDefault()
+         *  2.  Read values: fullName, phone, website, eventDate, eventTime,
+         *                   tshirt (radio), experience, favColor, bio
+         *      For the radio button use:
+         *        document.querySelector('input[name="tshirt"]:checked').value
+         *  3.  Build an HTML summary and put it in #result (use innerHTML)
+         *      Include a colour swatch using the chosen colour:
+         *        `<span style="background:${favColor}; ...">  </span>`
+         *  4.  Show #result  (element.style.display = 'block')
+         *  5.  Reset the form and reset the experience label back to 0
+         */
+
+        document.getElementById('regForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const fullName   = document.getElementById('fullName').value;
+            const phone      = document.getElementById('phone').value;
+            const website    = document.getElementById('website').value || 'N/A';
+            const eventDate  = document.getElementById('eventDate').value;
+            const eventTime  = document.getElementById('eventTime').value;
+            const tshirt     = document.querySelector('input[name="tshirt"]:checked').value;
+            const experience = document.getElementById('experience').value;
+            const favColor   = document.getElementById('favColor').value;
+            const photoFile  = document.getElementById('photo').files[0];
+            const bio        = document.getElementById('bio').value || 'N/A';
+
+            const photoPreview = photoFile
+                ? `<img src="${URL.createObjectURL(photoFile)}" alt="Profile photo preview"
+                       style="display:block; margin-top:6px; width:120px; height:120px;
+                              object-fit:cover; border-radius:8px; border:1px solid #ccc;">`
+                : 'N/A';
+
+            const result = document.getElementById('result');
+            result.innerHTML = `
+                <strong>✅ Registration complete!</strong><br>
+                <strong>Name:</strong> ${fullName}<br>
+                <strong>Phone:</strong> ${phone}<br>
+                <strong>Website:</strong> ${website}<br>
+                <strong>Date:</strong> ${eventDate} &nbsp; <strong>Time:</strong> ${eventTime}<br>
+                <strong>T-Shirt:</strong> ${tshirt}<br>
+                <strong>Experience:</strong> ${experience} year(s)<br>
+                <strong>Favourite Colour:</strong>
+                    <span style="display:inline-block; width:16px; height:16px;
+                                 background:${favColor}; border-radius:3px;
+                                 vertical-align:middle; border:1px solid #aaa;"></span>
+                    ${favColor}<br>
+                <strong>Profile Photo:</strong> ${photoPreview}<br>
+                <strong>Bio:</strong> ${bio}
+            `;
+            result.style.display = 'block';
+
+            this.reset();
+            document.getElementById('experienceValue').textContent = '0';
+        });
+    </script>
+</body>
+</html>

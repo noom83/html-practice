@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exercise 10 — Pricing Cards / Feature Comparison</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container py-5">
+    <h1 class="mb-4">Pricing Plans</h1>
+    <div class="alert alert-secondary py-3">
+      <strong>Concept:</strong> Use responsive columns like <code>.col-12 col-md-4</code> to stack cards on mobile and show three columns on larger screens. <code>.card h-100</code> makes cards equal height, while <code>.d-flex</code> and <code>.flex-column</code> align content vertically.
+    </div>
+    <div class="row g-3">
+      <div class="col-12 col-md-4">
+        <div class="card h-100">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Basic</h5>
+            <h6 class="my-3">$9 / mo</h6>
+            <ul class="list-unstyled flex-grow-1">
+              <li>Feature A</li>
+              <li>Feature B</li>
+            </ul>
+            <a href="#" class="btn btn-outline-primary mt-3">Choose</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="card h-100 border-primary">
+          <div class="card-body d-flex flex-column">
+            <span class="badge bg-primary mb-2">Most Popular</span>
+            <h5 class="card-title">Pro</h5>
+            <h6 class="my-3">$29 / mo</h6>
+            <ul class="list-unstyled flex-grow-1">
+              <li>Feature A</li>
+              <li>Feature B</li>
+              <li>Feature C</li>
+            </ul>
+            <a href="#" class="btn btn-primary mt-3">Choose</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="card h-100">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Enterprise</h5>
+            <h6 class="my-3">Contact us</h6>
+            <ul class="list-unstyled flex-grow-1">
+              <li>All Pro features</li>
+              <li>Dedicated support</li>
+            </ul>
+            <a href="#" class="btn btn-outline-primary mt-3">Contact</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

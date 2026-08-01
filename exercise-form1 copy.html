@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise: Order Form</title>
+    <style>
+        /* ---------- Base styles (already provided) ---------- */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            margin: 40px auto;
+            max-width: 640px;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 32px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 28px;
+            font-size: 14px;
+        }
+
+        /* TODO 5 – Style the .form-group so each field has spacing below it */
+        /* Hint: use margin-bottom */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            color: #34495e;
+            margin-bottom: 6px;
+        }
+
+        /* TODO 6 – Make text/email/number/select inputs look nice
+           Hint: width 100%, padding, border, border-radius, box-sizing */
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+            color: #2c3e50;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 13px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: #2980b9;
+        }
+
+        /* Result box – don't change this */
+        #result {
+            margin-top: 20px;
+            padding: 16px;
+            background-color: #eafaf1;
+            border: 1px solid #27ae60;
+            border-radius: 6px;
+            display: none;
+            color: #1e8449;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🛒 Pizza Order Form</h1>
+        <p class="subtitle">Exercise: Build and submit an order form using HTML &amp; JavaScript</p>
+
+        <!--
+        ╔══════════════════════════════════════════════════════════╗
+        ║  INSTRUCTIONS                                            ║
+        ║                                                          ║
+        ║  Complete the TODOs below (1 – 4) to build the form.    ║
+        ║  Then complete TODOs 5 – 6 in the <style> block above   ║
+        ║  to style the inputs.                                    ║
+        ║  Finally, complete TODO 7 in the <script> block below   ║
+        ║  to handle the form submission with JavaScript.          ║
+        ╚══════════════════════════════════════════════════════════╝
+        -->
+
+        <form id="orderForm">
+
+            <!-- TODO 1 – Customer name
+                 Add an <input> of type "text" with:
+                   • id="customerName"
+                   • name="customerName"
+                   • placeholder="e.g. John Smith"
+                   • required
+            -->
+            <div class="form-group">
+                <label for="customerName">Your Name:</label>
+                <input type="text" id="customerName" name="customerName" placeholder="e.g. John Smith" required>
+            </div>
+
+            <!-- TODO 2 – Email address
+                 Add an <input> of type "email" with:
+                   • id="email"
+                   • name="email"
+                   • placeholder="e.g. john@email.com"
+                   • required
+            -->
+            <div class="form-group">
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" name="email" placeholder="e.g. john@email.com" required>
+            </div>
+
+            <!-- TODO 3 – Pizza size
+                 Add a <select> element with:
+                   • id="size"
+                   • name="size"
+                   • required
+                 Include these <option> values:
+                   • "" → "-- Choose a size --"  (disabled, selected)
+                   • "small"  → "Small (6 inch)"
+                   • "medium" → "Medium (10 inch)"
+                   • "large"  → "Large (14 inch)"
+            -->
+            <div class="form-group">
+                <label for="size">Pizza Size:</label>
+                <select id="size" name="size" required>
+                    <option value="" disabled selected>-- Choose a size --</option>
+                    <option value="small">Small (4 pieces)</option>
+                    <option value="medium">Medium (6 pieces)</option>
+                    <option value="large">Large (8 pieces)</option>
+                </select>
+            </div>
+
+            <!-- TODO 4 – Quantity
+                 Add an <input> of type "number" with:
+                   • id="quantity"
+                   • name="quantity"
+                   • min="1"  max="20"  value="1"
+                   • required
+            -->
+            <div class="form-group">
+                <label for="quantity">Quantity:</label>
+                <input type="number" id="quantity" name="quantity" min="1" max="20" value="1" required>
+            </div>
+
+            <!-- Toppings – already done, study this as an example -->
+            <div class="form-group">
+                <label>Extra Toppings (optional):</label>
+                <div>
+                    <input type="checkbox" id="cheese" name="toppings" value="Extra Cheese">
+                    <label for="cheese" style="display:inline; font-weight:normal;">Extra Cheese</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="mushroom" name="toppings" value="Mushroom">
+                    <label for="mushroom" style="display:inline; font-weight:normal;">Mushroom</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="pepperoni" name="toppings" value="Pepperoni">
+                    <label for="pepperoni" style="display:inline; font-weight:normal;">Pepperoni</label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit">Place Order</button>
+        </form>
+
+        <!-- This box appears after a successful submission -->
+        <div id="result"></div>
+    </div>
+
+    <script>
+        /*
+         * TODO 7 – Handle form submission
+         *
+         * When the form is submitted:
+         *  1. Prevent the default page reload (e.preventDefault())
+         *  2. Read the values of:
+         *       - customerName  (document.getElementById(...).value)
+         *       - email
+         *       - size
+         *       - quantity
+         *  3. Collect all checked toppings into an array
+         *       Hint: use document.querySelectorAll('input[name="toppings"]:checked')
+         *             then loop (or Array.from + .map) to get .value of each
+         *  4. Build a summary string and show it in the #result div
+         *       Example output:
+         *         ✅ Order placed!
+         *         Name: John Smith
+         *         Email: john@email.com
+         *         Size: large
+         *         Quantity: 2
+         *         Toppings: Mushroom, Pepperoni
+         *  5. Make #result visible  (element.style.display = 'block')
+         *  6. Reset the form        (this.reset())
+         */
+
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const customerName = document.getElementById('customerName').value;
+            const email = document.getElementById('email').value;
+            const size = document.getElementById('size').value;
+            const quantity = document.getElementById('quantity').value;
+
+            const checkedToppings = document.querySelectorAll('input[name="toppings"]:checked');
+            const toppings = [];
+            for (let i = 0; i < checkedToppings.length; i++) {
+                toppings.push(checkedToppings[i].value);
+            }
+            let toppingsText = 'None';
+            if (toppings.length > 0) {
+                toppingsText = toppings.join(', ');
+            }
+
+            const result = document.getElementById('result');
+            result.innerHTML = `
+                <strong>✅ Order placed!</strong><br>
+                <strong>Name:</strong> ${customerName}<br>
+                <strong>Email:</strong> ${email}<br>
+                <strong>Size:</strong> ${size}<br>
+                <strong>Quantity:</strong> ${quantity}<br>
+                <strong>Toppings:</strong> ${toppingsText}
+            `;
+            result.style.display = 'block';
+
+            this.reset();
+        });
+    </script>
+</body>
+</html>
